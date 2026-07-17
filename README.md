@@ -1,6 +1,6 @@
 ## Features
 
-- ⚡️ Next.js 14 (App Router)
+- ⚡️ Next.js 15 (App Router)
 - ⚛️ React 18
 - ⛑ TypeScript
 - 📏 ESLint — To find and fix problems in your code
@@ -22,7 +22,6 @@ pnpm dev
 ```
 
 Open `http://localhost:3000` with your browser to see the result.
-
 
 ## Documentation
 
