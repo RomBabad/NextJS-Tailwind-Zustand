@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const RegisterSchema = z
   .object({
-    firstname: z.string().min(1, { message: 'Поле «Имя» обязательно для заполнения' }),
+    name: z.string().min(1, { message: 'Поле «Имя» обязательно для заполнения' }),
     email: z
       .string()
       .min(1, { message: 'Поле «E-mail» обязательно для заполнения' })
@@ -20,7 +20,7 @@ export const RegisterSchema = z
   });
 
 export const registerDefault = {
-  firstname: '',
+  name: '',
   email: '',
   password: '',
   confirmPassword: '',

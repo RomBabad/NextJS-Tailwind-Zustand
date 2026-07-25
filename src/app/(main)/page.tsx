@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { serverMetadata } from '@/shared/config/seo';
+import { routes } from '@/shared/routes';
 import { Button } from '@/shared/ui/shadcn/button';
 
 export const metadata = serverMetadata({
@@ -33,11 +34,15 @@ export default function Home() {
 
       <div className="flex justify-center gap-4">
         <Button asChild>
-          <Link href="/login">Sign In Demo</Link>
+          <Link href={routes.auth.login}>Sign In Demo</Link>
         </Button>
 
         <Button variant="outline" asChild>
-          <Link href="/register">Sign Up Demo</Link>
+          <Link href={routes.auth.register}>Sign Up Demo</Link>
+        </Button>
+
+        <Button variant="outline" asChild>
+          <Link href={routes.user.me}>Profile</Link>
         </Button>
       </div>
     </div>

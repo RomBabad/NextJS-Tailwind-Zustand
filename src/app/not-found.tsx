@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { routes } from '@/shared/routes';
 import { Button } from '@/shared/ui/shadcn/button';
 
 export default function NotFound() {
@@ -62,7 +63,7 @@ export default function NotFound() {
             size="lg"
             className="px-12 py-4 text-lg font-semibold tracking-wide border-2 border-primary hover:bg-transparent hover:text-primary transition-all duration-300 transform hover:scale-105"
           >
-            <Link href="/">ВЕРНУТЬСЯ ДОМОЙ</Link>
+            <Link href={routes.home}>ВЕРНУТЬСЯ ДОМОЙ</Link>
           </Button>
         </div>
 

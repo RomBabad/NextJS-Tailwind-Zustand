@@ -25,7 +25,7 @@ export const RegisterForm = () => {
   } = form;
 
   const onSubmit = async (values: z.infer<typeof RegisterSchema>) => {
-    await registerMutate(values.firstname, values.email, values.password);
+    await registerMutate(values.name, values.email, values.password);
   };
 
   return (
@@ -34,12 +34,12 @@ export const RegisterForm = () => {
         <div className="flex gap-4">
           <FormField
             control={form.control}
-            name="firstname"
+            name="name"
             render={({ field }) => (
               <FormItem className="w-full">
                 <FormLabel className="text-gray-600 font-normal">Имя</FormLabel>
                 <FormControl>
-                  <Input {...field} className={cn(errors.firstname && 'border-red-800')} />
+                  <Input {...field} className={cn(errors.name && 'border-red-800')} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

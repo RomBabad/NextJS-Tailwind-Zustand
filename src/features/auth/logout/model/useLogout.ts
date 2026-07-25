@@ -1,22 +1,18 @@
 'use client';
 
-import { UseMutationOptions } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
 import { useLogoutMutation } from '@/entities/auth';
-import { PATHS } from '@/shared/config/route';
+import { routes } from '@/shared/routes';
 
 export const useLogout = () => {
   const router = useRouter();
 
   const { mutate, isPending, isError, error } = useLogoutMutation();
 
-  const logout = async (options?: UseMutationOptions<any, any, any>) => {
+  const logout = async () => {
     mutate(undefined, {
-      ...options,
-      onSuccess: () => {
-        router.replace(PATHS.AUTH.LOGIN);
-      },
+      onSuccess: () => router.replace(routes.auth.login),
     });
   };
 

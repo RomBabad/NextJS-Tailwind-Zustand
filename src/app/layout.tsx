@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={cn(onest.className, 'h-full text-primary')}>
         <Providers>
           <PreLoadResources />
-          {children}
+          <div className="space-y-4 p-4 select-none">{children}</div>
           <PostLoadResources />
           <Toaster position="top-right" richColors expand={true} visibleToasts={5} />
         </Providers>

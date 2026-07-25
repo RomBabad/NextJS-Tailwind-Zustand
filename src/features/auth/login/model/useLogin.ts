@@ -1,32 +1,33 @@
 'use client';
 
-import { UseMutationOptions } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
-import { LoginError, LoginRequest, LoginResponse, useLoginMutation } from '@/entities/auth';
-import { PATHS } from '@/shared/config/route';
+import { useLoginMutation } from '@/entities/auth';
+import { routes } from '@/shared/routes';
 
 export const useLogin = () => {
   const router = useRouter();
 
   const { mutateAsync, isPending, isError, error } = useLoginMutation();
 
-  const loginMutate = async (
-    email: string,
-    password: string,
-    options?: UseMutationOptions<LoginResponse, LoginError, LoginRequest>
-  ) => {
-    await mutateAsync(
+  const loginMutate = async (email: string, password: string) => {
+    const response = await mutateAsync(
       {
         email,
         password,
       },
       {
-        ...options,
-        onSuccess: () => router.replace(PATHS.MEET.LIST),
+        onSuccess: () => router.replace(routes.user.me),
       }
     );
+
+    return response;
   };
 
-  return { loginMutate, isPending, isError, error };
+  return {
+    loginMutate,
+    isPending,
+    isError,
+    error,
+  };
 };

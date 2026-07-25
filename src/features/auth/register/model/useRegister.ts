@@ -1,31 +1,24 @@
 'use client';
 
-import { UseMutationOptions } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
-import { RegisterError, RegisterRequest, RegisterResponse, useRegisterMutation } from '@/entities/auth';
-import { PATHS } from '@/shared/config/route';
+import { useRegisterMutation } from '@/entities/auth';
+import { routes } from '@/shared/routes';
 
 export const useRegister = () => {
   const router = useRouter();
 
   const { mutateAsync, isPending, isError, error } = useRegisterMutation();
 
-  const registerMutate = async (
-    firstname: string,
-    email: string,
-    password: string,
-    options?: UseMutationOptions<RegisterResponse, RegisterError, RegisterRequest>
-  ) => {
+  const registerMutate = async (name: string, email: string, password: string) => {
     await mutateAsync(
       {
-        firstname,
+        name,
         email,
         password,
       },
       {
-        ...options,
-        onSuccess: () => router.replace(PATHS.AUTH.LOGIN),
+        onSuccess: () => router.replace(routes.user.me),
       }
     );
   };

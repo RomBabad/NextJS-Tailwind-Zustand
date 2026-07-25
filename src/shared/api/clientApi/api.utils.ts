@@ -11,14 +11,14 @@ class API {
     this.instance = axios.create(config);
   }
 
-  // setRequestInterceptor(
-  //   success?: (value: AxiosRequestConfig) => AxiosRequestConfig | Promise<AxiosRequestConfig>,
-  //   error?: (error_: any) => any
-  // ) {
-  //   const id = this.instance.interceptors.request.use(success, error);
-  //   this.interceptors.push({ type: 'request', id });
-  //   return id;
-  // }
+  setRequestInterceptor(
+    success?: (value: AxiosRequestConfig) => AxiosRequestConfig | Promise<AxiosRequestConfig>,
+    error?: (error: unknown) => unknown
+  ) {
+    const id = this.instance.interceptors.request.use(success, error);
+    this.interceptors.push({ type: 'request', id });
+    return id;
+  }
 
   setResponseInterceptor(
     success?: (value: AxiosResponse) => AxiosResponse | Promise<AxiosResponse>,
